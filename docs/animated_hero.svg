@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 340" width="1100" height="340" font-family="Segoe UI, Inter, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B1120"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+    <linearGradient id="routeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="50%" stop-color="#0EA5E9"/>
+      <stop offset="100%" stop-color="#8B5CF6"/>
+    </linearGradient>
+    <path id="avPath" d="M 90 250 L 310 250 Q 360 250 380 210 L 430 140 Q 455 105 510 105 L 740 105 Q 795 105 820 145 L 870 220 Q 895 250 950 250 L 1015 250"/>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1100" height="340" rx="18" fill="url(#bgGrad)"/>
+
+  <!-- Subtle City Grid -->
+  <g stroke="#334155" stroke-width="1" opacity="0.35">
+    <line x1="0" y1="85" x2="1100" y2="85"/>
+    <line x1="0" y1="170" x2="1100" y2="170"/>
+    <line x1="0" y1="255" x2="1100" y2="255"/>
+    <line x1="220" y1="0" x2="220" y2="340"/>
+    <line x1="440" y1="0" x2="440" y2="340"/>
+    <line x1="660" y1="0" x2="660" y2="340"/>
+    <line x1="880" y1="0" x2="880" y2="340"/>
+  </g>
+
+  <!-- Header -->
+  <text x="42" y="44" font-size="22" font-weight="700" fill="#F8FAFC">
+    Autonomous Mobility Coordination Agent
+  </text>
+  <text x="42" y="66" font-size="12.5" fill="#94A3B8">
+    5-Agent LangGraph + FastMCP + Hybrid RAG + Gemini &amp; Groq Cross-Model Safety + 20Hz MapLibre Simulation
+  </text>
+
+  <!-- Live Status Pill -->
+  <rect x="920" y="24" width="142" height="28" rx="14" fill="#0F172A" stroke="#10B981" stroke-width="1.2"/>
+  <circle cx="938" cy="38" r="5" fill="#10B981">
+    <animate attributeName="opacity" values="1;0.25;1" dur="1.4s" repeatCount="indefinite"/>
+  </circle>
+  <text x="952" y="42" font-size="11.5" font-weight="600" fill="#A7F3D0">LIVE 20Hz SIM</text>
+
+  <!-- Road Casing & Active OSRM Route -->
+  <use href="#avPath" fill="none" stroke="#334155" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+  <use href="#avPath" fill="none" stroke="url(#routeGrad)" stroke-width="4" stroke-dasharray="10 8" stroke-linecap="round">
+    <animate attributeName="stroke-dashoffset" from="36" to="0" dur="1.2s" repeatCount="indefinite"/>
+  </use>
+
+  <!-- Origin A & Destination B Pins -->
+  <circle cx="90" cy="250" r="13" fill="#10B981" stroke="#FFFFFF" stroke-width="2.5"/>
+  <text x="90" y="254" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">A</text>
+
+  <circle cx="1015" cy="250" r="13" fill="#F43F5E" stroke="#FFFFFF" stroke-width="2.5"/>
+  <text x="1015" y="254" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">B</text>
+
+  <!-- Roadwork Hazard Marker -->
+  <g transform="translate(615, 138)">
+    <circle cx="0" cy="0" r="18" fill="#EF4444" opacity="0.22">
+      <animate attributeName="r" values="12;24;12" dur="1.8s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.35;0.05;0.35" dur="1.8s" repeatCount="indefinite"/>
+    </circle>
+    <rect x="-28" y="-12" width="56" height="22" rx="6" fill="#DC2626" stroke="#FCA5A5" stroke-width="1.2"/>
+    <text x="0" y="3" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">HAZARD</text>
+  </g>
+
+  <!-- Moving Autonomous Vehicle (AV-01) with Sensor Cone -->
+  <g>
+    <animateMotion dur="7s" repeatCount="indefinite" rotate="auto">
+      <mpath href="#avPath"/>
+    </animateMotion>
+    <!-- LiDAR Sensor Cone -->
+    <path d="M 0 0 L 68 -24 A 72 72 0 0 1 68 24 Z" fill="#38BDF8" opacity="0.22">
+      <animate attributeName="opacity" values="0.16;0.32;0.16" dur="1.5s" repeatCount="indefinite"/>
+    </path>
+    <!-- Braking Envelope -->
+    <path d="M 0 0 L 34 -9 A 35 35 0 0 1 34 9 Z" fill="#F59E0B" opacity="0.45"/>
+    <!-- Car Body -->
+    <rect x="-14" y="-9" width="28" height="18" rx="5" fill="#0EA5E9" stroke="#FFFFFF" stroke-width="2"/>
+    <rect x="4" y="-6" width="6" height="12" rx="1.5" fill="#0F172A"/>
+  </g>
+
+  <!-- Bottom Floating Telemetry Pills -->
+  <g transform="translate(42, 286)">
+    <rect x="0" y="0" width="235" height="34" rx="10" fill="#0F172A" stroke="#334155" stroke-width="1"/>
+    <text x="14" y="21" font-size="11" fill="#38BDF8" font-weight="700">Perception:</text>
+    <text x="84" y="21" font-size="11" fill="#E2E8F0">OpenWeather μ=0.55</text>
+
+    <rect x="250" y="0" width="245" height="34" rx="10" fill="#0F172A" stroke="#334155" stroke-width="1"/>
+    <text x="264" y="21" font-size="11" fill="#A78BFA" font-weight="700">Planner:</text>
+    <text x="316" y="21" font-size="11" fill="#E2E8F0">Gemini + RAG + MCP</text>
+
+    <rect x="510" y="0" width="255" height="34" rx="10" fill="#0F172A" stroke="#334155" stroke-width="1"/>
+    <text x="524" y="21" font-size="11" fill="#FBBF24" font-weight="700">Safety:</text>
+    <text x="570" y="21" font-size="11" fill="#E2E8F0">Groq Check + TTC Veto</text>
+
+    <rect x="780" y="0" width="240" height="34" rx="10" fill="#0F172A" stroke="#334155" stroke-width="1"/>
+    <text x="794" y="21" font-size="11" fill="#34D399" font-weight="700">Security:</text>
+    <text x="850" y="21" font-size="11" fill="#E2E8F0">JWT + SHA-256 Audit</text>
+  </g>
+</svg>

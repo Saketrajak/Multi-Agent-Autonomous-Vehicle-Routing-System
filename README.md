@@ -11,6 +11,10 @@
 [![MapLibre](https://img.shields.io/badge/MapLibre-GL_JS-396CB2)](https://maplibre.org)
 [![MCP](https://img.shields.io/badge/MCP-FastMCP-7C3AED)](https://modelcontextprotocol.io)
 
+<br/><br/>
+
+<img src="docs/animated_hero.svg" alt="Live Autonomous Mobility Simulation Banner" width="100%" />
+
 </div>
 
 ---
